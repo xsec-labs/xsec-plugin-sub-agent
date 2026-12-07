@@ -55,6 +55,14 @@ test("relative-colour oklch(from …) is not used", () => {
   assert.doesNotMatch(source, /oklch\(\s*from\b/u);
 });
 
+test("colour-mix() tints sit behind a guard, with solid tokens declared before it for older WebViews", () => {
+  const guard = source.indexOf("@supports (color:color-mix(");
+  assert.notEqual(guard, -1, "the color-mix() tints are inside an @supports guard");
+  assert.match(source.slice(0, guard), /--info:var\(--accent\);--hairline:var\(--border\);/u);
+  assert.match(source.slice(guard), /--info:color-mix\(/u);
+  assert.match(source.slice(guard), /--hairline:color-mix\(/u);
+});
+
 test("text colours come from tokens, not literal colours", () => {
   for (const { property, value } of declarations()) {
     if (property !== "color") continue;
