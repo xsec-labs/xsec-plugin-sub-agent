@@ -1,5 +1,5 @@
 // XSEC Frontend API v2, single-file ESM. Read-only view of the session's sub-agents.
-// Colours, radii and spacing follow the Desktop design tokens the Host pushes as --xsec-* variables.
+// Colours, radii, spacing and text size follow the Desktop design tokens the Host pushes as --xsec-* variables.
 const LIST_METHOD = "xsec.subagents.list";
 const GET_METHOD = "xsec.subagents.get";
 const OPEN_TOOL_METHOD = "xsec.workspace.tool.open";
@@ -86,78 +86,80 @@ function icon(path) {
 const ICON_ALERT = "M8 5.2v3.4M8 11h.01M8 1.8l6.4 11.4H1.6z";
 const ICON_CHEVRON = "M6 3.5 10.5 8 6 12.5";
 
+// --d-* are the fallbacks used only until the Host pushes its theme; the values are Desktop's default palette.
 const BASE_CSS = `
-:root{--d-accent:#0169cc;--d-canvas:#f7f7f8;--d-surface:#fff;--d-subtle:#f0f0f2;--d-hover:#eaeaed;--d-text:#18181b;--d-muted:#62626b;--d-border:#dcdce1;--d-danger:#b42318;--d-success:#187344;--d-warning:#8a5700}
-@media (prefers-color-scheme:dark){:root{--d-canvas:#111113;--d-surface:#19191c;--d-subtle:#232327;--d-hover:#2d2d33;--d-text:#f4f4f5;--d-muted:#a1a1aa;--d-border:#35353c;--d-danger:#ff938a;--d-success:#7ad6a0;--d-warning:#e9bd70}}
-:root{--canvas:var(--xsec-window-background,var(--d-canvas));--surface:var(--xsec-content-surface,var(--d-surface));--subtle:var(--xsec-bg-subtle,var(--d-subtle));--hover:var(--xsec-bg-hover,var(--d-hover));--text:var(--xsec-text-primary,var(--d-text));--muted:var(--xsec-text-secondary,var(--d-muted));--border:var(--xsec-border-default,var(--d-border));--primary:var(--xsec-text-accent,var(--d-accent));--danger:var(--xsec-status-error,var(--d-danger));--success:var(--xsec-status-success,var(--d-success));--warning:var(--xsec-status-warning,var(--d-warning));--info:color-mix(in srgb,var(--primary) 68%,var(--text));--hairline:color-mix(in srgb,var(--text) 10%,transparent);--r-control:var(--xsec-radius-md,8px);--r-panel:var(--xsec-radius-lg,12px);--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace}
+:root{--d-accent:#0169cc;--d-primary:#18181b;--d-on-primary:#fff;--d-canvas:#f7f7f8;--d-surface:#fff;--d-subtle:#f0f0f2;--d-hover:#eaeaed;--d-text:#18181b;--d-muted:#62626b;--d-border:#dcdce1;--d-danger:#b42318;--d-success:#187344;--d-warning:#8a5700}
+@media (prefers-color-scheme:dark){:root{--d-accent:#67a5e0;--d-primary:#f4f4f5;--d-on-primary:#18181b;--d-canvas:#111113;--d-surface:#19191c;--d-subtle:#232327;--d-hover:#2d2d33;--d-text:#f4f4f5;--d-muted:#a1a1aa;--d-border:#35353c;--d-danger:#ff938a;--d-success:#7ad6a0;--d-warning:#e9bd70}}
+:root{--canvas:var(--xsec-window-background,var(--d-canvas));--surface:var(--xsec-content-surface,var(--d-surface));--subtle:var(--xsec-bg-subtle,var(--d-subtle));--hover:var(--xsec-bg-hover,var(--d-hover));--text:var(--xsec-text-primary,var(--d-text));--muted:var(--xsec-text-secondary,var(--d-muted));--border:var(--xsec-border-default,var(--d-border));--primary:var(--xsec-text-accent,var(--d-primary));--accent:var(--xsec-accent,var(--d-accent));--on-primary:var(--xsec-on-primary,var(--d-on-primary));--danger:var(--xsec-status-error,var(--d-danger));--success:var(--xsec-status-success,var(--d-success));--warning:var(--xsec-status-warning,var(--d-warning));--info:color-mix(in srgb,var(--accent) 68%,var(--text));--hairline:color-mix(in srgb,var(--text) 10%,transparent);--r-control:var(--xsec-radius-md,8px);--r-panel:var(--xsec-radius-lg,12px);--font:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--mono:ui-monospace,"SF Mono","Cascadia Mono",Consolas,"Liberation Mono",monospace}
 *,*::before,*::after{box-sizing:border-box}
+html{font-size:calc(var(--xsec-font-size-base,14px)*var(--xsec-font-scale,1))}
 html,body,[data-xsec-plugin-root]{width:100%;height:100%;margin:0}
-body{overflow:hidden;background:var(--surface);color:var(--text);font:14px/1.45 var(--font);-webkit-font-smoothing:antialiased}
+body{overflow:hidden;background:var(--surface);color:var(--text);font:1rem/1.45 var(--font);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--info);outline-offset:1px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .x-panel{display:flex;flex-direction:column;width:100%;height:100%;min-width:0;background:var(--surface)}
 .x-head{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 12px;border-bottom:1px solid var(--hairline)}
 .x-head-copy{display:grid;gap:2px;min-width:0;flex:1}
-.x-title{overflow:hidden;font-size:14px;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
-.x-sub{overflow:hidden;color:var(--muted);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.x-title{overflow:hidden;font-size:1rem;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.x-sub{overflow:hidden;color:var(--muted);font-size:.857rem;text-overflow:ellipsis;white-space:nowrap}
 .x-body{display:flex;flex:1;flex-direction:column;gap:12px;min-height:0;padding:12px;overflow:auto}
 .x-section{display:grid;gap:8px}
-.x-section-title{display:flex;align-items:baseline;gap:8px;margin:0;padding:0 4px;color:var(--muted);font-size:12px;font-weight:600}
+.x-section-title{display:flex;align-items:baseline;gap:8px;margin:0;padding:0 4px;color:var(--muted);font-size:.857rem;font-weight:600}
 .x-count{font-weight:400;font-variant-numeric:tabular-nums}
 .x-card{border:1px solid var(--hairline);border-radius:var(--r-panel);background:var(--surface);padding:16px}
 .x-card.flush{padding:0;overflow:hidden}
-.x-card-title{margin:0 0 8px;font-size:14px;font-weight:600;line-height:32px}
-.x-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;padding:10px 16px;border:0;border-top:1px solid var(--hairline);background:transparent;text-align:left;cursor:pointer;transition:background-color .12s}
+.x-card-title{margin:0 0 8px;font-size:1rem;font-weight:600;line-height:32px}
+.x-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;width:100%;padding:10px 16px;border:0;border-top:1px solid var(--hairline);background:transparent;text-align:left;cursor:pointer;transition:background-color var(--xsec-motion-state,120ms)}
 .x-row:first-child{border-top:0}
 .x-row:hover{background:var(--subtle)}
 .x-row:active{background:var(--hover)}
 .x-row:focus-visible{outline-offset:-2px}
 .x-row-title{overflow:hidden;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
-.x-row-meta{display:flex;align-items:center;gap:8px;min-width:0;color:var(--muted);font-size:12px}
+.x-row-meta{display:flex;align-items:center;gap:8px;min-width:0;color:var(--muted);font-size:.857rem}
 .x-row-meta>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.x-badge{display:inline-flex;align-items:center;gap:6px;flex:none;padding:2px 8px;border-radius:999px;background:var(--subtle);color:var(--muted);font-size:12px;font-weight:600;line-height:18px;white-space:nowrap}
+.x-badge{display:inline-flex;align-items:center;gap:6px;flex:none;padding:2px 8px;border-radius:999px;background:var(--subtle);color:var(--muted);font-size:.857rem;font-weight:600;line-height:18px;white-space:nowrap}
 .x-badge.success{background:color-mix(in srgb,var(--success) 12%,var(--surface));color:var(--success)}
 .x-badge.warning{background:color-mix(in srgb,var(--warning) 14%,var(--surface));color:var(--warning)}
 .x-badge.danger{background:color-mix(in srgb,var(--danger) 12%,var(--surface));color:var(--danger)}
 .x-badge.info{background:color-mix(in srgb,var(--info) 12%,var(--surface));color:var(--info)}
 .x-pulse{width:6px;height:6px;border-radius:50%;background:currentColor;animation:x-pulse 1.6s ease-in-out infinite}
-.x-tag{flex:none;padding:1px 6px;border-radius:6px;background:var(--subtle);color:var(--muted);font:12px/18px var(--mono)}
+.x-tag{flex:none;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:1px 6px;border-radius:6px;background:var(--subtle);color:var(--muted);font:.857rem/18px var(--mono)}
 .x-kv{display:grid;grid-template-columns:minmax(88px,max-content) minmax(0,1fr);gap:8px 16px;margin:0}
 .x-kv dt{color:var(--muted)}
 .x-kv dd{min-width:0;margin:0;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
-.x-kv dd.mono,.x-mono{font-family:var(--mono);font-size:13px}
+.x-kv dd.mono,.x-mono{font-family:var(--mono);font-size:.929rem}
 .x-notice{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;border:1px solid color-mix(in srgb,var(--tone) 32%,transparent);border-radius:var(--r-control);background:color-mix(in srgb,var(--tone) 8%,var(--surface));--tone:var(--info)}
 .x-notice.danger{--tone:var(--danger)}
 .x-notice.warning{--tone:var(--warning)}
 .x-notice svg{flex:none;margin-top:2px;color:var(--tone)}
 .x-notice-text{flex:1;min-width:0;overflow-wrap:anywhere}
 .x-notice .x-btn{margin:-3px -6px -3px 0}
-.x-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:32px;padding:0 12px;border:0;border-radius:var(--r-control);background:var(--subtle);font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color .12s}
+.x-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:none;height:var(--xsec-control-height,32px);padding:0 12px;border:0;border-radius:var(--r-control);background:var(--subtle);font-weight:500;white-space:nowrap;cursor:pointer;transition:background-color var(--xsec-motion-state,120ms)}
 .x-btn:hover{background:var(--hover)}
 .x-btn:disabled{opacity:.5;cursor:default;pointer-events:none}
-.x-btn.small{height:26px;padding:0 8px;font-size:12px}
+.x-btn.small{height:26px;padding:0 8px;font-size:.857rem}
 .x-btn.ghost{background:transparent}
 .x-btn.ghost:hover{background:var(--subtle)}
-.x-btn.primary{background:var(--primary);color:#fff}
-@supports (color:oklch(from red l c h)){.x-btn.primary{color:oklch(from var(--primary) clamp(0,(.65 - l)*1000,1) 0 0)}}
+.x-btn.primary{background:var(--primary);color:var(--on-primary)}
 .x-btn.primary:hover{background:color-mix(in srgb,var(--primary) 88%,var(--surface))}
 .x-icon{flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .x-empty{display:grid;flex:1;place-content:center;justify-items:center;gap:4px;padding:32px 24px;text-align:center}
 .x-empty strong{font-weight:600}
-.x-empty span{max-width:320px;color:var(--muted);font-size:13px}
+.x-empty span{max-width:320px;color:var(--muted);font-size:.929rem}
 .x-spinner{width:20px;height:20px;margin-bottom:8px;border:2px solid var(--hairline);border-top-color:var(--muted);border-radius:50%;animation:x-spin .8s linear infinite}
 .x-num{font-variant-numeric:tabular-nums}
 @keyframes x-spin{to{transform:rotate(360deg)}}
 @keyframes x-pulse{50%{opacity:.35}}
 @media (prefers-reduced-motion:reduce){.x-pulse,.x-spinner{animation:none}.x-row,.x-btn{transition:none}}
+html[data-reduced-motion="true"] .x-pulse,html[data-reduced-motion="true"] .x-spinner{animation:none}
 `;
 const VIEW_CSS = `
-.sa-row .x-icon{color:var(--muted);opacity:.55;transition:opacity .12s}
+.sa-row .x-icon{color:var(--muted);opacity:.55;transition:opacity var(--xsec-motion-state,120ms)}
 .sa-row:hover .x-icon,.sa-row:focus-visible .x-icon{opacity:1}
 .sa-row-end{display:flex;align-items:center;gap:8px;grid-row:1/span 2;grid-column:2}
 .sa-row.has-reason .sa-row-end{grid-row:1/span 3}
-.sa-reason{grid-column:1;overflow:hidden;color:var(--danger);font-size:12px;text-overflow:ellipsis;white-space:nowrap}
+.sa-reason{grid-column:1;overflow:hidden;color:var(--danger);font-size:.857rem;text-overflow:ellipsis;white-space:nowrap}
 .sa-dot{color:var(--hairline)}
 @media (prefers-reduced-motion:reduce){.sa-row .x-icon{transition:none}}
 `;
@@ -170,16 +172,14 @@ function installStyles() {
   document.head.append(style);
 }
 
-// The Host pushes colours, not a mode. Native controls and scrollbars follow the surface's lightness.
-function followSurface() {
-  const probe = document.createElement("span");
-  probe.style.cssText = "position:absolute;visibility:hidden;color:var(--surface)";
-  document.body.append(probe);
-  const channels = getComputedStyle(probe).color.match(/[\d.]+/g) ?? [];
-  probe.remove();
-  if (channels.length < 3) return;
-  const [red, green, blue] = channels.map(Number);
-  document.documentElement.style.colorScheme = red * 0.299 + green * 0.587 + blue * 0.114 < 128 ? "dark" : "light";
+// The Host pushes the colour mode and whether motion is reduced. Until the first theme message the page keeps
+// the system scheme, which the CSS fallbacks follow too.
+function followTheme() {
+  const style = getComputedStyle(document.documentElement);
+  const mode = style.getPropertyValue("--xsec-color-mode").trim();
+  document.documentElement.style.colorScheme = mode === "dark" || mode === "light" ? mode : "";
+  const reduced = style.getPropertyValue("--xsec-reduced-motion").trim() === "true";
+  document.documentElement.dataset.reducedMotion = reduced ? "true" : "false";
 }
 
 function contextValues(context) {
@@ -218,7 +218,7 @@ function createController(host) {
   let disposed = false;
   let live = [];
   let ticker = null;
-  const themeSubscription = host.onTheme(() => followSurface());
+  const themeSubscription = host.onTheme(() => followTheme());
 
   // Texts that depend on the clock (elapsed time, last activity) refresh in place once a second.
   const liveText = (node, compute) => {
@@ -452,8 +452,8 @@ function createController(host) {
     async mount(nextRoot, initialContext) {
       root = nextRoot;
       installStyles();
-      followSurface();
-      ticker = window.setInterval(tick, TICK_INTERVAL_MS);
+      followTheme();
+      ticker = setInterval(tick, TICK_INTERVAL_MS);
       update(initialContext);
     },
     async update(nextContext) {
@@ -462,7 +462,7 @@ function createController(host) {
     async dispose() {
       disposed = true;
       generation += 1;
-      window.clearInterval(ticker);
+      clearInterval(ticker);
       live = [];
       themeSubscription.dispose();
       root?.replaceChildren();
