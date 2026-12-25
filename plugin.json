@@ -4,7 +4,7 @@
   "extensions": { "com.xsec.desktop": {
     "schemaVersion": 3, "displayName": "子 Agent", "displayNameI18n": { "en": "Sub-Agents", "zh-CN": "子 Agent" }, "publisher": "XSEC", "icon": "bot",
     "engines": { "xsec": ">=0.1.0", "pluginApi": "^2.0.0" }, "entrypoints": { "frontend": "./com.xsec.desktop/frontend/index.js" },
-    "activationEvents": ["onWorkspaceTool:sub-agent", "onWorkspaceTool:subagent-detail"], "permissions": { "workspace.subagent.read": {}, "workspace.tool.open": {} },
+    "activationEvents": ["onWorkspaceTool:sub-agent", "onWorkspaceTool:subagent-detail"], "permissions": { "workspace.session.read": {}, "workspace.subagent.read": {}, "workspace.tool.open": {} },
     "frontendApi": { "version": 2, "module": "single-esm", "methods": {
       "host.subagents.list": { "capability": "workspace.subagent.read", "binding": "context" },
       "host.subagents.get": { "capability": "workspace.subagent.read", "binding": "context" },
