@@ -1,8 +1,8 @@
 // XSEC Frontend API v2, single-file ESM. Read-only view of the session's sub-agents.
 // Colours, radii, spacing and text size follow the Desktop design tokens the Host pushes as --xsec-* variables.
-const LIST_METHOD = "xsec.subagents.list";
-const GET_METHOD = "xsec.subagents.get";
-const OPEN_TOOL_METHOD = "xsec.workspace.tool.open";
+const LIST_METHOD = "host.subagents.list";
+const GET_METHOD = "host.subagents.get";
+const OPEN_TOOL_METHOD = "host.workspace.tool.open";
 const TICK_INTERVAL_MS = 1_000;
 
 // status → [label, tone, sort rank]. Tones follow Desktop: info = in progress, warning = waiting, danger = failed.
